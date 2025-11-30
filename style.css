@@ -1,0 +1,158 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+.container{
+    width: 100%;
+    min-height: 100vh;
+    background:linear-gradient(135deg,#153677,#4e085f);
+    padding: 10px;
+}
+
+.todo-app{
+    width: 100%;
+    max-width: 540px;
+    background: white;
+    margin: 100px auto 20px;
+    padding: 40px 30px 70px;
+    border-radius: 10px;
+}
+
+.todo-app h2{
+    color:#002765;
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.todo-app h2 img{
+    width: 30px;
+    margin-left: 10px;
+}
+
+.row{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #edeef0;
+    border-radius: 30px;
+    padding-left: 20px;
+    margin-bottom: 25px;
+}
+input{
+    flex:1;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding:10px;
+    font-weight: 14px;
+}
+
+button{
+    border:none;
+    outline: none;
+    padding: 16px 50px;
+    background-color: orange;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 40px;
+}
+
+ul li{
+    list-style: none;
+    font-size: 18px;
+    padding: 12px 8px 12px 50px;
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+}
+
+ul li::before{
+    content:'';
+    position: absolute;
+    height: 28px;
+    width: 28px;
+    border-radius:50% ;
+    background-image: url(images/unchecked.png);
+    background-size: cover;
+    background-position: center;
+    top:7px;
+    left:8px;
+}
+
+ul li.checked{
+    color: #555;
+    text-decoration: line-through;
+}
+ul li.checked::before{
+        background-image: url(images/checked.png);
+}
+
+ul li span {
+    position: absolute; /* 1. Take it out of the text flow */
+    right: 0;           /* 2. Stick it to the right edge */
+    top: 5px;
+    width: 40px;        /* 3. Make it a nice touchable size */
+    height: 40px;
+    font-size: 22px;
+    color: #555;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%; /* 4. Make it round (optional) */
+}
+
+/* Add a hover effect for better UX */
+ul li span:hover {
+    background: #edeef0; 
+}
+ 
+/* --- REPLACE YOUR OLD SPAN CSS WITH THIS --- */
+
+/* 1. The Wrapper: Holds both buttons on the right */
+.btn-group {
+    position: absolute;
+    right: 0;
+    top: 5px;
+    display: flex;       /* This makes them sit side-by-side */
+    gap: 10px;           /* Space between the edit and delete icons */
+    margin-right: 10px;  /* Small buffer from the edge */
+}
+
+/* 1. The Container (Holds both buttons) */
+.btn-group {
+    position: absolute; 
+    right: 0;           
+    top: 5;
+    display: flex;      /* <--- THIS is what puts them side-by-side */
+    gap: 5px;           /* Space between buttons */
+}
+
+/* 2. The Buttons (Edit and Delete) */
+.btn-group span {
+    position: relative; /* Reset position so they obey the flex container */
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+    line-height: 30px;
+    text-align: center;
+    border-radius: 50%;
+    cursor: pointer;
+    background-color: #eee;
+}
+
+/* 3. Debug Colors (Remove these later if you want) */
+.btn-group span.edit { background-color: lightgreen; }
+.btn-group span.delete { background-color: lightcoral; }
+
+/* Style for the Save Button (Floppy Disk) */
+.btn-group span.save {
+    background-color: #d1ffd1; /* Light Green background */
+    color: green;
+}
+.btn-group span.save:hover {
+    background-color: #90ee90; /* Darker Green on hover */
+}
